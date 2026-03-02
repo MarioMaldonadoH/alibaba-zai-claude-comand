@@ -38,9 +38,11 @@ source ~/.bashrc
 
 ## Obtener API Keys
 
-- **Z.ai**: https://open.bigmodel.cn/
-- **Alibaba Cloud**: https://bailian.console.aliyun.com/
-- **Anthropic**: https://console.anthropic.com/
+| Provider | Link | Detalles |
+|----------|------|----------|
+| **Z.ai GLM** | [https://z.ai/subscribe](https://z.ai/subscribe?ic=QOSLP0DEGW) | GLM Coding Plan desde $10/mes |
+| **Alibaba Cloud** | [https://www.alibabacloud.com/campaign/benefits](https://www.alibabacloud.com/campaign/benefits?referral_code=A92LUF) | Coding Plan Lite $3/mes, Pro $15/mes |
+| **Anthropic Claude** | [https://claude.ai/acquired](https://claude.ai/acquired) | Claude Pro $20/mes |
 
 ## Uso
 
