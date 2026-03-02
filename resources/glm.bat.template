@@ -1,0 +1,50 @@
+@echo off
+REM ================================================================
+REM Claude Code - Z.ai GLM Configuration
+REM ================================================================
+REM Reemplaza TU_API_KEY_ZAI con tu API key de Z.ai
+REM Obten tu API key desde: https://open.bigmodel.cn/
+REM ================================================================
+
+REM Configure Z.ai API endpoint
+set ANTHROPIC_BASE_URL=https://api.z.ai/api/anthropic
+set ANTHROPIC_AUTH_TOKEN=TU_API_KEY_ZAI
+set API_TIMEOUT_MS=3000000
+
+REM Model mapping for Z.ai GLM
+REM Opus (Reasoning) -> glm-5 (Vision capable)
+REM Sonnet (Coding) -> glm-4.7 (Vision capable)
+REM Haiku (Fast) -> glm-4.7-flash (Text only)
+set ANTHROPIC_DEFAULT_OPUS_MODEL=glm-5
+set ANTHROPIC_DEFAULT_SONNET_MODEL=glm-4.7
+set ANTHROPIC_DEFAULT_HAIKU_MODEL=glm-4.7-flash
+
+REM Default model
+set ANTHROPIC_MODEL=glm-5
+
+REM Add Node.js to PATH if needed
+set "PATH=%PATH%;C:\Program Files\nodejs\"
+
+echo.
+echo ================================================================
+echo   Claude Code - Z.ai GLM Configuration
+echo ================================================================
+echo.
+echo Starting Claude Code via Z.ai API...
+echo.
+echo   Models configured:
+echo     - Opus  (Reasoning): glm-5          [Vision: YES]
+echo     - Sonnet (Coding):   glm-4.7        [Vision: YES]
+echo     - Haiku  (Fast):     glm-4.7-flash  [Vision: NO]
+echo.
+echo   Switch models with: /model ^<model-name^>
+echo   Check status with:  /status
+echo.
+echo ================================================================
+echo.
+
+if "%~1"=="" (
+    npx @anthropic-ai/claude-code
+) else (
+    npx @anthropic-ai/claude-code -p "%*"
+)

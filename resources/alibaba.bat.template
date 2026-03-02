@@ -1,0 +1,51 @@
+@echo off
+REM ================================================================
+REM Claude Code - Alibaba Cloud Coding Plan
+REM ================================================================
+REM Reemplaza TU_API_KEY_ALIBABA con tu API key de Alibaba Cloud
+REM Obten tu API key desde: https://bailian.console.aliyun.com/
+REM Formato esperado: sk-xxxxx
+REM ================================================================
+
+REM Configure Alibaba Cloud Coding Plan endpoint
+set ANTHROPIC_BASE_URL=https://coding-intl.dashscope.aliyuncs.com/apps/anthropic
+set ANTHROPIC_AUTH_TOKEN=TU_API_KEY_ALIBABA
+set API_TIMEOUT_MS=3000000
+
+REM Model mapping for Alibaba Cloud Coding Plan
+REM Opus (Reasoning) -> qwen3.5-plus (Vision capable)
+REM Sonnet (Coding) -> kimi-k2.5 (Vision capable)
+REM Haiku (Fast) -> MiniMax-M2.5 (Text only)
+set ANTHROPIC_DEFAULT_OPUS_MODEL=qwen3.5-plus
+set ANTHROPIC_DEFAULT_SONNET_MODEL=kimi-k2.5
+set ANTHROPIC_DEFAULT_HAIKU_MODEL=MiniMax-M2.5
+
+REM Default model
+set ANTHROPIC_MODEL=qwen3.5-plus
+
+REM Add Node.js to PATH if needed
+set "PATH=%PATH%;C:\Program Files\nodejs\"
+
+echo.
+echo ================================================================
+echo   Claude Code - Alibaba Cloud Coding Plan
+echo ================================================================
+echo.
+echo Starting Claude Code via Alibaba Cloud API...
+echo.
+echo   Models configured:
+echo     - Opus  (Reasoning): qwen3.5-plus   [Vision: YES]
+echo     - Sonnet (Coding):   kimi-k2.5      [Vision: YES]
+echo     - Haiku  (Fast):     MiniMax-M2.5   [Vision: NO]
+echo.
+echo   Switch models with: /model ^<model-name^>
+echo   Check status with:  /status
+echo.
+echo ================================================================
+echo.
+
+if "%~1"=="" (
+    npx @anthropic-ai/claude-code
+) else (
+    npx @anthropic-ai/claude-code -p "%*"
+)

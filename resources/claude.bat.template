@@ -1,0 +1,44 @@
+@echo off
+REM ================================================================
+REM Claude Code - Official Anthropic Configuration
+REM ================================================================
+REM Este script limpia las variables de otros providers
+REM y usa la configuracion oficial de Anthropic
+REM Asegurate de tener ANTHROPIC_API_KEY en tus variables de entorno
+REM ================================================================
+
+REM Clear any previous provider configuration
+set ANTHROPIC_BASE_URL=
+set ANTHROPIC_AUTH_TOKEN=
+set ANTHROPIC_MODEL=
+set ANTHROPIC_DEFAULT_OPUS_MODEL=
+set ANTHROPIC_DEFAULT_SONNET_MODEL=
+set ANTHROPIC_DEFAULT_HAIKU_MODEL=
+
+REM Add Node.js to PATH if needed
+set "PATH=%PATH%;C:\Program Files\nodejs\"
+
+echo.
+echo ================================================================
+echo   Claude Code - Official Anthropic (Plan Pro)
+echo ================================================================
+echo.
+echo Starting Claude Code via official Anthropic API...
+echo.
+echo   Models available:
+echo     - Opus  (Reasoning): claude-opus-4-6
+echo     - Sonnet (Coding):   claude-sonnet-4-6
+echo     - Haiku  (Fast):     claude-haiku-4-5
+echo.
+echo   Requires ANTHROPIC_API_KEY environment variable
+echo   Switch models with: /model ^<model-name^>
+echo   Check status with:  /status
+echo.
+echo ================================================================
+echo.
+
+if "%~1"=="" (
+    npx @anthropic-ai/claude-code
+) else (
+    npx @anthropic-ai/claude-code -p "%*"
+)
